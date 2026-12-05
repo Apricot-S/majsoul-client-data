@@ -13,7 +13,7 @@ WORKDIR /opt/app
 COPY pyproject.toml uv.lock README.md LICENSE THIRD-PARTY-NOTICES.md ./
 COPY src/ ./src/
 RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --locked --no-dev --no-editable \
+    uv sync --locked --no-default-groups --no-editable \
         --python /usr/local/bin/python --link-mode copy
 
 FROM base AS runner
