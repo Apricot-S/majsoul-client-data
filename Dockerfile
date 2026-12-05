@@ -7,12 +7,12 @@ FROM python:${PYTHON_VERSION}-slim-${OS_VERSION} AS base
 FROM base AS builder
 COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /uvx /bin/
 
-ENV UV_PYTHON_DOWNLOADS=never
+ENV UV_PYTHON_DOWNLOADS=never \
+    UV_PROJECT_ENVIRONMENT=/opt/app/.venv
 
-WORKDIR /opt/app
-COPY pyproject.toml uv.lock README.md LICENSE THIRD-PARTY-NOTICES.md ./
-COPY src/ ./src/
-RUN --mount=type=cache,target=/root/.cache/uv \
+WORKDIR /build
+RUN --mount=type=bind,target=/build \
+    --mount=type=cache,target=/root/.cache/uv \
     uv sync --locked --no-default-groups --no-editable \
         --python /usr/local/bin/python --link-mode copy
 
